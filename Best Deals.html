@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Deals</title>
+</head>
+
+<body>
+
+
+
+    <header class="top-sellers-page">
+        <div class="top-title">
+            <h1>Best Deals</h1>
+        </div>
+    </header>
+
+    <nav class="nav2">
+
+        <div class="logo">
+            <img src="pic/ps-logo-of-games.png" alt="">
+            <h1>Playcore</h1>
+        </div>
+
+        <div class="second-list">
+            <ul>
+                <li><a href="library.html">library</a></li>
+                <li><a href="top-sellers.html">top sellers</a></li>
+                <li><a href="New Releases.html">New Releases</a></li>
+                <li><a href="Best Deals.html">Best Deals</a></li>
+                <li><a href="Free to Play.html">Free to Play</a></li>
+                <li><a href="Trending Now.html">Trending Now</a></li>
+            </ul>
+        </div>
+
+    </nav>
+
+    <div id="message-box" class="hidden"></div>
+
+    <main class="top-sellers-page-cards" id="top-page-cards">
+
+    </main>
+
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(to right, #0a0a0a, #330000, #0a0a0a);
+        }
+
+        .top-sellers-page {
+            width: 83%;
+            height: 12vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-left: auto !important;
+            margin: 40px 20px;
+        }
+
+        .top-title h1 {
+            font-size: 35px;
+            color: white;
+            text-transform: capitalize;
+
+        }
+
+        .top-sellers-page-cards {
+            width: 90%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-left: auto !important;
+            margin-right: 15px !important;
+            justify-content: flex-end !important;
+        }
+
+        .card {
+            width: 250px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 15px;
+
+        }
+
+        .card img {
+            width: 92%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px;
+        }
+
+        .title {
+            font-size: 20px;
+            color: white;
+            margin: 5px;
+        }
+
+        .price-box {
+            width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn button {
+            width: 80%;
+            outline: 0;
+            border: 0;
+            background-color: transparent;
+            font-size: 15px;
+            border: 1px solid white;
+            color: white;
+            border-radius: 10px;
+            padding: 8px;
+            margin-top: 30px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+
+        .btn button:hover {
+            background-color: white;
+            color: black;
+            transform: translateY(-6px);
+        }
+
+        .old-price {
+            font-size: 20px;
+            color: white;
+        }
+
+
+        .nav2 {
+            width: 14%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            top: 5%;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .logo img {
+            width: 38px;
+            height: 38px;
+            border-radius: 20px;
+            background-color: white;
+        }
+
+        .second-list ul {
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .second-list a {
+            font-size: 18px;
+            text-decoration: none;
+            color: #fff;
+            padding: 8px 12px;
+            display: block;
+            transition: 0.5s;
+            text-transform: uppercase;
+        }
+
+        .second-list a:hover {
+            background: white;
+            border-radius: 5px;
+            transform: scale(1.05);
+            color: black;
+        }
+
+        .main-slid {
+            position: absolute;
+            right: 5%;
+            top: 18%;
+        }
+
+        #message-box {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 30px 60px;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 9999;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(50px);
+        }
+
+        #message-box.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+
+            .nav2 {
+                width: 100%;
+                height: 8vh;
+                top: 1%;
+            }
+
+            .second-list ul {
+                display: none;
+            }
+
+
+            .top-sellers-page {
+                width: 90%;
+                margin: 70px 20px;
+            }
+
+            .top-title h1 {
+                font-size: 30px;
+            }
+
+            .top-sellers-page-cards {
+                width: 100%;
+            }
+
+            .card {
+                width: 170px;
+                height: 340px;
+            }
+
+            .card img {
+                width: 90%;
+                height: 180px;
+            }
+
+            .title {
+                font-size: 15px;
+            }
+
+            .price-box {
+                flex-direction: column;
+                justify-content: center;
+                margin-top: 5px;
+            }
+
+
+            #message-box {
+                width: 90%;
+                top: 28%;
+                padding: 10px 60px;
+            }
+
+        }
+    </style>
+
+
+    <script>
+
+        const games4 = [
+            {
+                title: "Elden Ring",
+                src: "pic2/wp11286170-elden-ring-4k-wallpapers.jpg",
+                price: "$59.99",
+            },
+            {
+                title: "Cyberpunk 2077",
+                src: "pic2/wp6195888-cyberpunk-aesthetic-4k-wallpapers.png",
+                price: "$49.99",
+            },
+            {
+                title: "God of War",
+                src: "pic2/wp2625111-god-of-war-4-wallpaper-hd.jpg",
+                price: "$39.99",
+            },
+            {
+                title: "The Witcher 3",
+                src: "pic2/wp7233644-minimalist-desktop-ps4-wallpapers.jpg",
+                price: "$29.99",
+            },
+            {
+                title: "Elden Ring",
+                src: "pic2/wp11286170-elden-ring-4k-wallpapers.jpg",
+                price: "$59.99",
+            },
+            {
+                title: "Cyberpunk 2077",
+                src: "pic2/wp6195888-cyberpunk-aesthetic-4k-wallpapers.png",
+                price: "$49.99",
+            },
+            {
+                title: "God of War",
+                src: "pic2/wp2625111-god-of-war-4-wallpaper-hd.jpg",
+                price: "$39.99",
+            },
+            {
+                title: "The Witcher 3",
+                src: "pic2/wp7233644-minimalist-desktop-ps4-wallpapers.jpg",
+                price: "$29.99",
+            },
+            {
+                title: "Horizon Zero Dawn",
+                src: "pic2/wp1897918-horizon-zero-dawn-wallpapers.jpg",
+                price: "$34.99",
+                discount: "$19.99"
+            },
+            {
+                title: "Red Dead Redemption 2",
+                src: "pic2/wp3770498-red-dead-redemption-2-4k-wallpapers.jpg",
+                price: "$54.99",
+                discount: "$34.99"
+            }
+            , {
+                title: "Elden Ring",
+                src: "pic2/wp11286170-elden-ring-4k-wallpapers.jpg",
+                price: "$59.99",
+                discount: "$39.99"
+            },
+            {
+                title: "Cyberpunk 2077",
+                src: "pic2/wp6195888-cyberpunk-aesthetic-4k-wallpapers.png",
+                price: "$49.99",
+                discount: "$29.99"
+            },
+            {
+                title: "God of War",
+                src: "pic2/wp2625111-god-of-war-4-wallpaper-hd.jpg",
+                price: "$39.99",
+                discount: "$19.99"
+            },
+            {
+                title: "The Witcher 3",
+                src: "pic2/wp7233644-minimalist-desktop-ps4-wallpapers.jpg",
+                price: "$29.99",
+                discount: "$14.99"
+            },
+            {
+                title: "Red Dead Redemption 2",
+                src: "pic2/wp3770498-red-dead-redemption-2-4k-wallpapers.jpg",
+                price: "$54.99",
+                discount: "$34.99"
+            }
+            , {
+                title: "Elden Ring",
+                src: "pic2/wp11286170-elden-ring-4k-wallpapers.jpg",
+                price: "$59.99",
+                discount: "$39.99"
+            },
+            {
+                title: "Cyberpunk 2077",
+                src: "pic2/wp6195888-cyberpunk-aesthetic-4k-wallpapers.png",
+                price: "$49.99",
+                discount: "$29.99"
+            },
+            {
+                title: "God of War",
+                src: "pic2/wp2625111-god-of-war-4-wallpaper-hd.jpg",
+                price: "$39.99",
+                discount: "$19.99"
+            },
+            {
+                title: "The Witcher 3",
+                src: "pic2/wp7233644-minimalist-desktop-ps4-wallpapers.jpg",
+                price: "$29.99",
+                discount: "$14.99"
+            },
+            {
+                title: "God of War",
+                src: "pic2/wp2625111-god-of-war-4-wallpaper-hd.jpg",
+                price: "$39.99",
+            },
+            {
+                title: "The Witcher 3",
+                src: "pic2/wp7233644-minimalist-desktop-ps4-wallpapers.jpg",
+                price: "$29.99",
+            },
+            {
+                title: "Horizon Zero Dawn",
+                src: "pic2/wp1897918-horizon-zero-dawn-wallpapers.jpg",
+                price: "$34.99",
+                discount: "$19.99"
+            },
+            {
+                title: "Red Dead Redemption 2",
+                src: "pic2/wp3770498-red-dead-redemption-2-4k-wallpapers.jpg",
+                price: "$54.99",
+                discount: "$34.99"
+            }
+            , {
+                title: "Elden Ring",
+                src: "pic2/wp11286170-elden-ring-4k-wallpapers.jpg",
+                price: "$59.99",
+                discount: "$39.99"
+            },
+
+        ];
+
+        const topsellerspage = document.getElementById("top-page-cards");
+
+        games4.forEach(game => {
+            topsellerspage.insertAdjacentHTML("beforeend", `
+    <div class="card">
+      <img src="${game.src}" alt="${game.title}">
+      
+      <div class="price-box">
+        <div class="title">${game.title}</div>
+        <span class="old-price">${game.price}</span>
+      </div>
+      
+      <div class="btn">
+        <button 
+          class="buy-btn"
+          data-title="${game.title}" 
+          data-src="${game.src}">
+          Buy Now
+        </button>
+      </div>
+    </div>
+  `);
+        });
+
+
+        // ____________ Add to Library __________
+
+        document.addEventListener("click", (e) => {
+            if (e.target.classList.contains("buy-btn")) {
+                const title = e.target.getAttribute("data-title");
+                const src = e.target.getAttribute("data-src");
+
+                let library = JSON.parse(localStorage.getItem("library")) || [];
+
+                const exists = library.some((g) => g.title === title);
+
+                if (!exists) {
+                    library.push({ title, src });
+                    localStorage.setItem("library", JSON.stringify(library));
+                    showMessage(`${title} has been added to your library`, "success");
+                } else {
+                    showMessage(`${title} is already in your library`, "error");
+                }
+            }
+        });
+
+
+        function showMessage(text, type = "success") {
+            const box = document.getElementById("message-box");
+            box.textContent = text;
+            box.style.background =
+                type === "success"
+                    ? "rgba(255, 255, 255, 0.2)"
+                    : "rgba(200, 0, 0, 0.3)";
+
+            box.classList.remove("hidden");
+            box.classList.add("show");
+
+            setTimeout(() => {
+                box.classList.remove("show");
+                setTimeout(() => box.classList.add("hidden"), 400);
+            }, 2000);
+        }
+
+    </script>
+
+</body>
+
+</html>

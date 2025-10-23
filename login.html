@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+
+
+    <div class="page">
+        <div class="form-container">
+            <h1>login</h1>
+            <p class="error-message"></p>
+            <form>
+                <div class="outer-container">
+                    <label for="user">username</label>
+                    <div class="inner-container">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" name="username" id="user" placeholder="Type your username">
+                    </div>
+                </div>
+                <div class="outer-container">
+                    <label for="pass">password</label>
+                    <div class="inner-container">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" name="password" id="pass" placeholder="Type your password">
+                        <span class="eye-icon"><i class="fa-solid fa-eye-slash"></i></span>
+                    </div>
+                    <p>forgot password?</p>
+                </div>
+                <input type="submit" value="login" name="login" id="login">
+            </form>
+
+            <div class="signuptool">
+                <p>or sign up using </p>
+                <div class="social">
+                    <a href=""> <i class="fa-brands fa-facebook"></i></a>
+                    <a href=""><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href=""><i class="fa-brands fa-google"></i></a>
+                </div>
+            </div>
+
+            <div class="signup">
+                <h3>or</h3>
+
+                <div class="signup-btn">
+                    <button>sign up</button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+    }
+
+    .page {
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(to right, #0a0a0a, #330000, #0a0a0a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #555;
+    }
+
+    .form-container {
+        width: 380px;
+        height: 95%;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 0 0 2px 3px #EEE;
+        padding: 30px;
+    }
+
+    .form-container h1 {
+        text-transform: capitalize;
+        font-weight: 900;
+        text-align: center;
+        color: #333;
+    }
+
+    form {
+        padding: 10px;
+        margin: 10px 0;
+    }
+
+    .outer-container {
+        margin: 10px 0;
+    }
+
+    .outer-container label {
+        font-size: 12px;
+        display: block;
+        margin: 5px 0;
+    }
+
+    .inner-container {
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #CCC;
+    }
+
+    .inner-container input {
+        border: 0;
+        outline: 0;
+        padding: 5px;
+    }
+
+    .eye-icon {
+        margin-left: auto;
+    }
+
+    .outer-container p {
+        font-size: 11px;
+        margin-top: 10px;
+        width: fit-content;
+        margin-left: auto;
+        cursor: pointer;
+    }
+
+    input[type="submit"],
+    button {
+        outline: 0;
+        border: 0;
+        padding: 10px;
+        border-radius: 20px;
+        display: block;
+        width: 80%;
+        margin: auto;
+        margin-top: 30px;
+        background: transparent;
+        text-transform: uppercase;
+        cursor: pointer;
+
+    }
+
+    input[type="submit"] {
+        color: white;
+        background: linear-gradient(to right, #0a0a0a, #330000b9, #0a0a0a);
+    }
+
+    .signuptool {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin: 15px 0;
+    }
+
+    .social {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 25px 0;
+    }
+
+    .social a {
+        text-decoration: none;
+        font-size: 25px;
+        color: #333;
+        transition: 0.3s;
+    }
+
+    .social a:hover {
+        transform: scale(1.15);
+    }
+
+    .signuptool2 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .signup {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .signup button {
+        width: 100%;
+        border: 0;
+        padding: 10px 20px;
+        font-size: 16px;
+        transition: 0.3s;
+        transform: translatey(-10px);
+    }
+
+    .signup button:hover {
+        transform: translatey(-15px);
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .incorrect {
+        border: 1px solid red;
+    }
+
+    @media (max-width: 768px) {
+
+        .form-container {
+            width: 300px;
+            height: 83%;
+            padding: 20px;
+        }
+
+
+    }
+
+    
+</style>
+
+<script>
+    const data = document.querySelector("form");
+    const passInput = document.querySelector("#pass");
+    const userInput = document.querySelector("#user");
+    const Icons = document.querySelector(".eye-icon");
+    const Message = document.querySelector(".error-message");
+
+
+    function showpass() {
+
+        if (passInput.type == "password") {
+            passInput.type = "text";
+            Icons.innerHTML = `<i class="fa-solid fa-eye"></i>`;
+        }
+
+        else {
+            passInput.type = "password";
+            Icons.innerHTML = `<i class="fa-solid fa-eye-slash"></i>`;
+        }
+
+    }
+
+    Icons.addEventListener("click", showpass);
+
+
+
+    function errors(user, pass) {
+        let error = [];
+
+        if (user.value == "") {
+            error.push("user name is required");
+        }
+
+        if (pass.value == "") {
+            error.push("password is required")
+        }
+
+
+        return error;
+
+    }
+
+
+    data.addEventListener("submit", (e) => {
+        let error = errors(userInput, passInput);
+
+        if (error.length > 0) {
+            e.preventDefault();
+            Message.innerHTML = error.join(". ");
+        }
+    });
+
+
+
+
+</script>
+
+</html>

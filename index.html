@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLAYCORE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+</head>
+
+
+<body>
+
+    <div id="message-box" class="hidden"></div>
+
+
+    <header id="store">
+
+        <nav class="nav1">
+
+            <div class="search-par">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="search" placeholder="Search store">
+            </div>
+
+            <div class="first-list">
+                <ul>
+                    <li><a href="#store">main page</a></li>
+                    <li><a href="#">Categories</a>
+                        <ul class="drop-down">
+                            <li><a href="#">RPG</a></li>
+                            <li><a href="#">Shooter</a></li>
+                            <li><a href="#">Adventure</a></li>
+                            <li><a href="#">Sports</a></li>
+                            <li><a href="#">Strategy</a></li>
+                            <li><a href="#">Indie</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#">Platforms</a>
+                        <ul class="drop-down">
+                            <li><a href="#">PC</a></li>
+                            <li><a href="#">PlayStation 5</a></li>
+                            <li><a href="#">Xbox Series X</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="icons1">
+                <a href="library.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="login.html"><i class="fa-regular fa-user"></i></a>
+            </div>
+
+        </nav>
+
+        <nav class="nav2">
+
+            <div class="logo">
+                <img src="pic/ps-logo-of-games.png" alt="">
+                <h1>Playcore</h1>
+            </div>
+
+            <div class="second-list">
+            <ul>
+                <li><a href="library.html">library</a></li>
+                <li><a href="top-sellers.html">top sellers</a></li>
+                <li><a href="New Releases.html">New Releases</a></li>
+                <li><a href="Best Deals.html">Best Deals</a></li>
+                <li><a href="Free to Play.html">Free to Play</a></li>
+                <li><a href="Trending Now.html">Trending Now</a></li>
+            </ul>
+        </div>
+
+        </nav>
+
+
+        <div class="main-slid">
+            <div class="container">
+
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper" id="swiper-wrapper"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+
+                <div class="thumbs" id="thumbs"></div>
+            </div>
+        </div>
+
+
+    </header>
+
+
+    <section class="top-sellers" id="top-sellers">
+        <div class="section-head">
+            <div class="title-box">
+                <a href="top-sellers.html">Top Sellers</a>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn prev" id="topPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="nav-btn next" id="topNext"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="swiper topSellersSwiper">
+            <div class="swiper-wrapper" id="top-sellers-wrapper"></div>
+        </div>
+    </section>
+
+
+    <section class="divded-section" id="divded-section">
+
+        <div class="divided">
+
+            <div class="div-title">
+                <a href="New Releases.html">New Releases</a>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="div-games" id="div-games">
+
+            </div>
+
+        </div>
+
+        <div class="divided">
+
+            <div class="div-title">
+                <a href="Best Deals.html">Best Deals</a>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="div-games" id="div-games2">
+
+            </div>
+
+        </div>
+
+        <div class="divided">
+
+            <div class="div-title">
+                <a href="Free to Play.html">Free to Play</a>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="div-games" id="div-games3">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="Trending-Now" id="Trending-Now">
+        <div class="section-head">
+            <div class="title-box">
+                <a href="Trending Now.html">Trending Now</a>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn prev" id="topPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="nav-btn next" id="topNext"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="swiper toptrendingSwiper">
+            <div class="swiper-wrapper" id="top-trending-wrapper"></div>
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

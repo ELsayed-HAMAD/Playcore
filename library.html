@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+
+    <header>
+
+
+        <nav class="nav2">
+
+            <div class="logo">
+                <img src="pic/ps-logo-of-games.png" alt="">
+                <h1>Playcore</h1>
+            </div>
+
+            <div class="second-list">
+                <ul>
+                    <li><a href="library.html">library</a></li>
+                    <li><a href="top-sellers.html">top sellers</a></li>
+                    <li><a href="New Releases.html">New Releases</a></li>
+                    <li><a href="Best Deals.html">Best Deals</a></li>
+                    <li><a href="Free to Play.html">Free to Play</a></li>
+                    <li><a href="Trending Now.html">Trending Now</a></li>
+                </ul>
+            </div>
+
+        </nav>
+
+
+        <div class="head">
+
+            <div class="search-par">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="search" placeholder="Search store">
+            </div>
+
+            <div class="search-text">
+                <h2>library</h2>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main>
+        <div class="main-cards" id="main-cards">
+
+        </div>
+    </main>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(to right, #0a0a0a, #330000, #0a0a0a);
+        }
+
+        header {
+            width: 100%;
+        }
+
+        .search-text h2 {
+            font-size: 18px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            margin-top: 20px !important;
+            margin-left: auto !important;
+            margin-right: 30px !important;
+        }
+
+        .search-par {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-par input {
+            width: 100%;
+            border: 0;
+            padding: 10px 10px 10px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .search-par i {
+            position: absolute;
+            top: 12px;
+            left: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 100;
+        }
+
+
+        .nav2 {
+            width: 15%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: absolute;
+            top: 5%;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .logo img {
+            width: 38px;
+            height: 38px;
+            border-radius: 20px;
+            background-color: white;
+        }
+
+        .second-list ul {
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .second-list a {
+            font-size: 18px;
+            text-decoration: none;
+            color: #fff;
+            padding: 8px 12px;
+            display: block;
+            transition: 0.5s;
+            text-transform: uppercase;
+        }
+
+        .second-list a:hover {
+            background: white;
+            border-radius: 5px;
+            transform: scale(1.05);
+            color: black;
+        }
+
+        main {
+            width: 80%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            margin-top: 20px !important;
+            margin-left: auto !important;
+            margin-right: 30px !important;
+        }
+
+
+        #main-cards {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+
+        }
+
+
+        .card {
+            width: 230px;
+            height: 380px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+
+        .card img {
+            width: 92%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px;
+        }
+
+        .title {
+            font-size: 20px;
+            color: white;
+            margin: 5px;
+        }
+
+
+        .card-btn {
+            width: 70%;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .card-btn button {
+            font-size: 15px;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            background: white;
+            color: black;
+        }
+
+        .card-btn button:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+
+            .nav2 {
+                width: 100%;
+                height: 8vh;
+                top: 1%;
+            }
+
+            .second-list ul {
+                display: none;
+            }
+
+            .head {
+                width: 95%;
+                margin-top: 80px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .search-par {
+                width: 240px;
+            }
+
+            main {
+                width: 100%;
+                backdrop-filter: blur(10px);
+                margin-top: 20px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            #main-cards {
+                gap: 9px;
+            }
+
+            .title {
+                font-size: 18px;
+            }
+
+            .card {
+                width: 159px;
+                height: 320px;
+            }
+
+            .card img {
+                width: 90%;
+                height: 180px;
+            }
+
+            .card-btn {
+                width: 90%;
+            }
+
+            .card-btn button {
+                font-size: 15px;
+                padding: 6px 13px;
+            }
+
+        }
+    </style>
+
+
+
+    <script>
+        const liprarycards = document.getElementById("main-cards");
+
+        // تحميل الألعاب من localStorage
+        let library = JSON.parse(localStorage.getItem("library")) || [];
+
+        function renderLibrary() {
+            liprarycards.innerHTML = "";
+            library.forEach((game, index) => {
+                liprarycards.insertAdjacentHTML("beforeend", `
+      <div class="card" data-index="${index}">
+        <img src="${game.src}" alt="${game.title}">
+        <div class="title">${game.title}</div>
+        <div class="card-btn">
+          <button class="play-btn">Play</button>
+          <button class="remove-btn">Remove</button>
+        </div>
+      </div>
+    `);
+            });
+        }
+
+
+
+        //    ___________ التحكم في الأزرار___________
+
+
+
+        liprarycards.addEventListener("click", (e) => {
+            const card = e.target.closest(".card");
+            const index = card.getAttribute("data-index");
+
+            if (e.target.classList.contains("play-btn")) {
+                alert(`🎮 Starting ${library[index].title}...`);
+            }
+
+            if (e.target.classList.contains("remove-btn")) {
+                library.splice(index, 1);
+                localStorage.setItem("library", JSON.stringify(library));
+                renderLibrary();
+            }
+        });
+
+        renderLibrary();
+
+
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>
